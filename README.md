@@ -8,10 +8,10 @@ A small set of quality-of-life enhancements for the markdown editor. Copy lines,
 - Sort selected lines in ascending/descending order (multi-line aware, multi-cursor aware)
 - Insert next matching caret, adds a multi-cursor at the next occurrence of the current selection
 - Transform selection case (multi-cursor aware):
-    - UPPERCASE / lowercase
-    - Title Case
-    - camelCase / PascalCase
-    - kebab-case / snake_case
+  - UPPERCASE / lowercase
+  - Title Case
+  - camelCase / PascalCase
+  - kebab-case / snake_case
 - Multi-cursor paste: when pasting multiline text with multiple cursors active and the line count matches the cursor count, each line is inserted at its corresponding cursor instead of pasting the full text at every cursor
 
 ## Usage
