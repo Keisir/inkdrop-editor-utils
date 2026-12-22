@@ -1,6 +1,6 @@
 {
   "name": "editor-utils",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "A collection of editor enhancements, including multi-cursor matching, line copy, line sorting, and text case transformations for the Markdown editor.",
   "keywords": [],
   "license": "MIT",
