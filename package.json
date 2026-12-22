@@ -9,8 +9,8 @@
     "keymaps",
     "lib"
   ],
-  "type": "commonjs",
-  "main": "./lib/index",
+  "type": "module",
+  "main": "./lib/index.js",
   "scripts": {
     "dev": "tsdown --watch",
     "build": "tsdown",
@@ -31,7 +31,7 @@
     "typescript": "^7.0.2"
   },
   "engines": {
-    "inkdrop": "^6.x"
+    "inkdrop": "^6.5.0"
   },
   "packageManager": "pnpm@12.26.0"
 }
