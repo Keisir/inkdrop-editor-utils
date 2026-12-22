@@ -1,20 +1,25 @@
-const { EditorSelection } = require('@codemirror/state')
+import { EditorSelection } from '@codemirror/state'
+import type { Environment } from '@inkdropapp/types'
 
-class MultiCursorPasteHandler {
+export class MultiCursorPasteHandler {
+  private env: Environment | null = null
+
   constructor() {
     this._handlePaste = this._handlePaste.bind(this)
   }
 
-  activate() {
+  activate(env: Environment) {
+    this.env = env
     document.addEventListener('paste', this._handlePaste, true)
   }
 
   deactivate() {
     document.removeEventListener('paste', this._handlePaste, true)
+    this.env = null
   }
 
-  _handlePaste(event) {
-    const editor = inkdrop.getActiveEditor()
+  _handlePaste(event: ClipboardEvent) {
+    const editor = this.env?.getActiveEditor()
     if (!editor || !editor.hasFocus) return
 
     const { state } = editor
@@ -52,5 +57,3 @@ class MultiCursorPasteHandler {
     )
   }
 }
-
-module.exports = { MultiCursorPasteHandler }

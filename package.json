@@ -5,14 +5,30 @@
   "keywords": [],
   "license": "MIT",
   "repository": "https://github.com/Keisir/inkdrop-editor-utils",
+  "files": [
+    "keymaps",
+    "lib"
+  ],
   "type": "commonjs",
-  "main": "./src/index",
+  "main": "./lib/index",
   "scripts": {
+    "dev": "tsdown --watch",
+    "build": "tsdown",
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint",
     "format": "oxfmt",
-    "format:check": "oxfmt --check"
+    "format:check": "oxfmt --check",
+    "prepublishOnly": "pnpm run lint && pnpm run build"
   },
   "devDependencies": {
-    "oxfmt": "0.82.0"
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.3",
+    "@inkdropapp/types": "^0.3.0",
+    "@types/event-kit": "^2.4.4",
+    "oxfmt": "0.82.0",
+    "oxlint": "1.97.0",
+    "tsdown": "^0.23.1",
+    "typescript": "^7.0.2"
   },
   "engines": {
     "inkdrop": "^6.x"

@@ -1,19 +1,23 @@
-const { EditorSelection } = require('@codemirror/state')
-const { EditorCommand } = require('./editorCommand')
+import { EditorSelection } from '@codemirror/state'
+import type { EditorView } from '@codemirror/view'
+
+import { EditorCommand } from './editorCommand'
+
+type SortDirection = 'ascending' | 'descending'
+type CopyDirection = 'up' | 'down'
 
 class SortLineBaseAction extends EditorCommand {
-  constructor(direction) {
+  constructor(private readonly direction: SortDirection) {
     super(`sort-line-${direction}`)
-    this.direction = direction
   }
 
-  run(editor) {
+  run(editor: EditorView) {
     const { state } = editor
     const changes = state.selection.ranges.map(range => {
       const fromLine = state.doc.lineAt(range.from).number
       const toLine = state.doc.lineAt(range.to).number
 
-      const lines = []
+      const lines: string[] = []
       for (let i = fromLine; i <= toLine; i++) {
         lines.push(state.doc.line(i).text)
       }
@@ -46,12 +50,14 @@ class SortLineDescendingAction extends SortLineBaseAction {
 }
 
 class TransformSelectionBaseAction extends EditorCommand {
-  constructor(name, transformFn) {
+  constructor(
+    name: string,
+    private readonly transformFn: (text: string) => string
+  ) {
     super(`transform-to-${name}`)
-    this.transformFn = transformFn
   }
 
-  run(editor) {
+  run(editor: EditorView) {
     const { state } = editor
     const changes = state.selection.ranges.map(range => {
       const from = range.from
@@ -129,31 +135,25 @@ class TransformToSnakeCaseAction extends TransformSelectionBaseAction {
 }
 
 class CopyLineBaseAction extends EditorCommand {
-  constructor(direction) {
+  constructor(private readonly direction: CopyDirection) {
     super(`copy-line-${direction}`)
-    this.direction = direction
   }
 
-  run(editor) {
+  run(editor: EditorView) {
     const { state } = editor
-    const changes = state.selection.ranges
-      .map(range => {
-        const fromLine = state.doc.lineAt(range.from)
-        const toLine = state.doc.lineAt(range.to)
+    const changes = state.selection.ranges.map(range => {
+      const fromLine = state.doc.lineAt(range.from)
+      const toLine = state.doc.lineAt(range.to)
 
-        const dupFrom = fromLine.from
-        const dupTo = toLine.to
-        const text = state.doc.sliceString(dupFrom, dupTo)
+      const dupFrom = fromLine.from
+      const dupTo = toLine.to
+      const text = state.doc.sliceString(dupFrom, dupTo)
 
-        if (this.direction === 'down') {
-          return { from: dupFrom, insert: text + '\n' }
-        } else if (this.direction === 'up') {
-          return { from: dupTo, insert: '\n' + text }
-        } else {
-          return undefined
-        }
-      })
-      .filter(Boolean)
+      if (this.direction === 'down') {
+        return { from: dupFrom, insert: text + '\n' }
+      }
+      return { from: dupTo, insert: '\n' + text }
+    })
     if (!changes.length) return false
     editor.dispatch({ changes })
     return true
@@ -177,7 +177,7 @@ class InsertNextMatchingCaretAction extends EditorCommand {
     super('insert-next-matching-caret')
   }
 
-  run(editor) {
+  run(editor: EditorView) {
     const { state } = editor
     const primaryRange = state.selection.main
     if (primaryRange.empty) return false
@@ -191,11 +191,11 @@ class InsertNextMatchingCaretAction extends EditorCommand {
     // Start searching after the furthest end of all current selections
     const maxTo = Math.max(...state.selection.ranges.map(r => r.to))
 
-    const isAlreadySelected = idx =>
+    const isAlreadySelected = (idx: number) =>
       state.selection.ranges.some(r => r.from === idx && r.to === idx + searchLen)
 
     // Find next unselected occurrence from a given start position
-    const findNextFrom = startPos => {
+    const findNextFrom = (startPos: number) => {
       let idx = startPos
       while (idx <= docText.length - searchLen) {
         idx = docText.indexOf(searchText, idx)
@@ -224,7 +224,7 @@ class InsertNextMatchingCaretAction extends EditorCommand {
   }
 }
 
-module.exports = [
+export const commands: EditorCommand[] = [
   new SortLineAscendingAction(),
   new SortLineDescendingAction(),
   new TransformToUppercaseAction(),
