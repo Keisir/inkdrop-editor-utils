@@ -1,19 +1,21 @@
 {
-    "name": "editor-utils",
-    "main": "./src/index",
-    "version": "1.1.0",
-    "type": "commonjs",
-    "description": "A collection of editor enhancements, including multi-cursor matching, line copy, line sorting, and text case transformations for the Markdown editor.",
-    "keywords": [],
-    "repository": "https://github.com/Keisir/inkdrop-editor-utils",
-    "license": "MIT",
-    "scripts": {
-        "format": "prettier --ignore-path .gitignore --write ."
-    },
-    "engines": {
-        "inkdrop": "^6.x"
-    },
-    "devDependencies": {
-        "prettier": "3.5.1"
-    }
+  "name": "editor-utils",
+  "version": "1.1.0",
+  "description": "A collection of editor enhancements, including multi-cursor matching, line copy, line sorting, and text case transformations for the Markdown editor.",
+  "keywords": [],
+  "license": "MIT",
+  "repository": "https://github.com/Keisir/inkdrop-editor-utils",
+  "type": "commonjs",
+  "main": "./src/index",
+  "scripts": {
+    "format": "oxfmt",
+    "format:check": "oxfmt --check"
+  },
+  "devDependencies": {
+    "oxfmt": "0.82.0"
+  },
+  "engines": {
+    "inkdrop": "^6.x"
+  },
+  "packageManager": "pnpm@12.26.0"
 }
